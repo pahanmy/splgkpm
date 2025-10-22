@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPLKPM - Sistem Pengurusan Latihan KPM</title>
+    <!-- Muat naik Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Muat naik font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Muat naik Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* Menggunakan font Inter sebagai default */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Style untuk CAPTCHA palsu (versi cerah) */
+        .captcha-image {
+            background-color: #f0f4f8; /* blue-gray-50 */
+            border: 1px solid #d1dce5; /* blue-gray-200 */
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 2.25rem;
+            letter-spacing: 0.1em;
+            text-decoration: line-through;
+            color: #9ab; /* blue-gray-400 */
+            user-select: none;
+        }
+        .captcha-image span {
+            text-decoration: none;
+            font-weight: 700;
+            color: #0033A0; /* Warna KPM */
+        }
+    </style>
+</head>
+<!-- DIKEMASKINI: Latar belakang & penjajaran diubah kepada gaya korporat -->
+<body class="bg-gray-100 min-h-screen p-4 md:p-8 pt-12">
+
+    <div class="w-full max-w-6xl mx-auto">
+        
+        <!-- Header Utama -->
+        <header class="text-center mb-8">
+            <!-- DIKEMASKINI: Logo placeholder ditukar kepada kotak -->
+            <img src="https://placehold.co/100x100/0033A0/FFFFFF?text=KPM" alt="Logo KPM" class="w-24 h-24 mx-auto mb-4 rounded-lg shadow-lg border-2 border-white">
+            <h1 class="text-4xl font-bold text-blue-900">SPLKPM</h1>
+            <p class="text-xl text-gray-600 mt-1">Sistem Pengurusan Latihan Kementerian Pendidikan Malaysia</p>
+        </header>
+
+        <!-- Grid Utama (Log Masuk & Pautan) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+            <!-- Bahagian Log Masuk (Kiri) - DIKEMASKINI: Bayang-bayang (shadow) diringankan -->
+            <div class="md:col-span-2 bg-white p-8 md:p-10 rounded-2xl shadow-lg border border-gray-100">
+                <h2 class="text-2xl font-semibold mb-6 text-center text-gray-800">Log Masuk Pengguna</h2>
+                
+                <form action="#" method="POST">
+                    <div class="space-y-5">
+                        
+                        <!-- No KP/ID Pengguna dengan Ikon -->
+                        <div>
+                            <label for="user-id" class="block text-sm font-medium text-gray-700 mb-1">No KP/ID Pengguna</label>
+                            <div class="relative rounded-lg shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i data-lucide="user" class="h-5 w-5 text-gray-400"></i>
+                                </div>
+                                <input type="text" id="user-id" name="user-id" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0033A0] focus:border-[#0033A0] transition duration-200" placeholder="Masukkan No Kad Pengenalan">
+                            </div>
+                        </div>
+                        
+                        <!-- Kata Laluan dengan Ikon -->
+                        <div>
+                            <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Kata Laluan</label>
+                            <div class="relative rounded-lg shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i data-lucide="lock" class="h-5 w-5 text-gray-400"></i>
+                                </div>
+                                <input type="password" id="password" name="password" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0033A0] focus:border-[#0033A0] transition duration-200" placeholder="Masukkan Kata Laluan">
+                            </div>
+                        </div>
+
+                        <!-- CAPTCHA dengan Ikon -->
+                        <div>
+                            <label for="captcha" class="block text-sm font-medium text-gray-700 mb-1">Tiga Abjad Biru di Bawah</label>
+                            <div class="captcha-image my-2">
+                                <span class="text-[#0033A0]">h</span>7<span class="text-[#0033A0]">C</span><span class="text-[#0033A0]">b</span>V
+                            </div>
+                            <div class="relative rounded-lg shadow-sm">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <i data-lucide="shield-check" class="h-5 w-5 text-gray-400"></i>
+                                </div>
+                                <input type="text" id="captcha" name="captcha" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0033A0] focus:border-[#0033A0] transition duration-200" placeholder="Contoh: hCb">
+                            </div>
+                        </div>
+
+                        <!-- Pilihan Modul -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Pilih Modul Anda</label>
+                            <div class="grid grid-cols-2 gap-4">
+                                <!-- Modul Individu -->
+                                <div class="relative">
+                                    <input id="modul-individu" name="modul[]" type="checkbox" class="hidden peer">
+                                    <label for="modul-individu" class="flex flex-col items-center justify-center text-center p-4 border border-gray-300 rounded-lg cursor-pointer transition-all duration-200 hover:bg-gray-100 peer-checked:bg-[#0033A0] peer-checked:text-white peer-checked:border-[#0033A0]">
+                                        <i data-lucide="user-round" class="h-8 w-8 mb-2"></i>
+                                        <span class="text-sm font-medium">Modul INDIVIDU</span>
+                                    </label>
+                                </div>
+                                <!-- Modul SULDP -->
+                                <div class="relative">
+                                    <input id="modul-suld" name="modul[]" type="checkbox" class="hidden peer">
+                                    <label for="modul-suld" class="flex flex-col items-center justify-center text-center p-4 border border-gray-300 rounded-lg cursor-pointer transition-all duration-200 hover:bg-gray-100 peer-checked:bg-[#0033A0] peer-checked:text-white peer-checked:border-[#0033A0]">
+                                        <i data-lucide="briefcase" class="h-8 w-8 mb-2"></i>
+                                        <span class="text-sm font-medium">Modul SULDP</span>
+                                    </label>
+                                </div>
+                                <!-- Modul SPLKPM -->
+                                <div class="relative">
+                                    <input id="modul-splkpm" name="modul[]" type="checkbox" class="hidden peer">
+                                    <label for="modul-splkpm" class="flex flex-col items-center justify-center text-center p-4 border border-gray-300 rounded-lg cursor-pointer transition-all duration-200 hover:bg-gray-100 peer-checked:bg-[#0033A0] peer-checked:text-white peer-checked:border-[#0033A0]">
+                                        <i data-lucide="layout-grid" class="h-8 w-8 mb-2"></i>
+                                        <span class="text-sm font-medium">Modul SPLKPM</span>
+                                    </label>
+                                </div>
+                                <!-- Modul MyPPB -->
+                                <div class="relative">
+                                    <input id="modul-myppb" name="modul[]" type="checkbox" class="hidden peer">
+                                    <label for="modul-myppb" class="flex flex-col items-center justify-center text-center p-4 border border-gray-300 rounded-lg cursor-pointer transition-all duration-200 hover:bg-gray-100 peer-checked:bg-[#0033A0] peer-checked:text-white peer-checked:border-[#0033A0]">
+                                        <i data-lucide="target" class="h-8 w-8 mb-2"></i>
+                                        <span class="text-sm font-medium">Modul MyPPB</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Butang -->
+                        <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                            <button type="submit" class="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-base font-medium text-white bg-[#0033A0] hover:bg-[#00288a] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#0033A0] transition duration-200">
+                                <i data-lucide="log-in" class="h-5 w-5 mr-2"></i>
+                                Masuk
+                            </button>
+                            <button type="reset" class="w-full flex justify-center items-center py-3 px-4 border border-gray-300 rounded-lg shadow-sm text-base font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-400 transition duration-200">
+                                <i data-lucide="rotate-ccw" class="h-5 w-5 mr-2"></i>
+                                Set Semula
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Bahagian Pautan (Kanan) -->
+            <div class="md:col-span-1 space-y-6">
+                
+                <!-- Komponen Tab Baharu (Dialihkan ke atas) -->
+                <div class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+                    <!-- Navigasi Tab -->
+                    <div class="flex border-b border-gray-200">
+                        <button data-tab-target="#tab-bantuan" class="tab-button flex-1 py-4 px-2 text-center text-sm font-medium text-[#0033A0] border-b-2 border-[#0033A0]">
+                            Bantuan
+                        </button>
+                        <button data-tab-target="#tab-pautan" class="tab-button flex-1 py-4 px-2 text-center text-sm font-medium text-gray-500 hover:text-[#0033A0] border-b-2 border-transparent hover:border-gray-300">
+                            Pautan
+                        </button>
+                        <button data-tab-target="#tab-lain" class="tab-button flex-1 py-4 px-2 text-center text-sm font-medium text-gray-500 hover:text-[#0033A0] border-b-2 border-transparent hover:border-gray-300">
+                            Lain-lain
+                        </button>
+                    </div>
+
+                    <!-- Kandungan Tab -->
+                    <div class="p-6">
+                        <!-- Panel Bantuan (Aktif secara default) -->
+                        <div id="tab-bantuan" class="tab-content">
+                            <ul class="space-y-3">
+                                <li><a href="#" class="group flex items-center text-gray-600 hover:text-[#0033A0] hover:underline"><i data-lucide="key-round" class="w-4 h-4 mr-2 text-gray-500 group-hover:text-[#0033A0]"></i> Lupa Kata Laluan Modul Individu</a></li>
+                                <li><a href="#" class="group flex items-center text-gray-600 hover:text-[#0033A0] hover:underline"><i data-lucide="key-round" class="w-4 h-4 mr-2 text-gray-500 group-hover:text-[#0033A0]"></i> Lupa Kata Laluan Modul SULDP</a></li>
+                                <li><a href="#" class="group flex items-center text-gray-600 hover:text-[#0033A0] hover:underline"><i data-lucide="user-plus" class="w-4 h-4 mr-2 text-gray-500 group-hover:text-[#0033A0]"></i> Daftar Pengguna Baharu</a></li>
+                                <li><a href="#" class="group flex items-center text-gray-600 hover:text-[#0033A0] hover:underline"><i data-lucide="mail" class="w-4 h-4 mr-2 text-gray-500 group-hover:text-[#0033A0]"></i> Email Laporan LDP</a></li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Panel Pautan (Tersembunyi) -->
+                        <div id="tab-pautan" class="tab-content hidden">
+                            <h3 class="text-lg font-semibold text-[#0033A0] mb-4 flex items-center">
+                                <i data-lucide="link" class="h-5 w-5 mr-2"></i> Pautan Pantas
+                            </h3>
+                            <ul class="space-y-3 mb-6">
+                                <li><a href="#" class="group flex items-center text-gray-600 hover:text-[#0033A0] hover:underline"><i data-lucide="award" class="w-4 h-4 mr-2 text-gray-500 group-hover:text-[#0033A0]"></i> Semak Sijil LDP</a></li>
+                                <li><a href="#" class="group flex items-center text-gray-600 hover:text-[#0033A0] hover:underline"><i data-lucide="file-text" class="w-4 h-4 mr-2 text-gray-500 group-hover:text-[#0033A0]"></i> Pekeliling / Surat Siaran</a></li>
+                            </ul>
+        
+                            <h3 class="text-lg font-semibold text-[#0033A0] mb-4 flex items-center">
+                                <i data-lucide="book-open" class="h-5 w-5 mr-2"></i> Panduan & Hubungi
+                            </h3>
+                            <ul class="space-y-3">
+                                <li><a href="#" class="group flex items-center text-gray-600 hover:text-[#0033A0] hover:underline"><i data-lucide="book-open" class="w-4 h-4 mr-2 text-gray-500 group-hover:text-[#0033A0]"></i> Panduan Pengguna</a></li>
+                                <li><a href="#" class="group flex items-center text-gray-600 hover:text-[#0033A0] hover:underline"><i data-lucide="phone" class="w-4 h-4 mr-2 text-gray-500 group-hover:text-[#0033A0]"></i> Hubungi Kami</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Panel Lain-lain (Tersembunyi) -->
+                        <div id="tab-lain" class="tab-content hidden">
+                            <ul class="space-y-3">
+                                <li><a href="#" class="group flex items-center text-gray-600 hover:text-[#0033A0] hover:underline"><i data-lucide="user-check" class="w-4 h-4 mr-2 text-gray-500 group-hover:text-[#0033A0]"></i> KPM EXPERT</a></li>
+                                <li><a href="#" class="group flex items-center text-gray-600 hover:text-[#0033A0] hover:underline"><i data-lucide="user-cog" class="w-4 h-4 mr-2 text-gray-500 group-hover:text-[#0033A0]"></i> e-Profil</a></li>
+                                <li><a href="#" class="group flex items-center text-gray-600 hover:text-[#0033A0] hover:underline"><i data-lucide="users" class="w-4 h-4 mr-2 text-gray-500 group-hover:text-[#0033A0]"></i> SGMy</a></li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Panel Pautan (Tersembunyi) -->
+                        <div id="tab-pautan" class="tab-content hidden">
+                            <h3 class="text-lg font-semibold text-blue-700 mb-4 flex items-center">
+                                <i data-lucide="link" class="h-5 w-5 mr-2"></i> Pautan Pantas
+                            </h3>
+                            <ul class="space-y-3 mb-6">
+                                <li><a href="#" class="group flex items-center text-gray-600 hover:text-blue-600 hover:underline"><i data-lucide="award" class="w-4 h-4 mr-2 text-gray-500 group-hover:text-blue-600"></i> Semak Sijil LDP</a></li>
+                                <li><a href="#" class="group flex items-center text-gray-600 hover:text-blue-600 hover:underline"><i data-lucide="file-text" class="w-4 h-4 mr-2 text-gray-500 group-hover:text-blue-600"></i> Pekeliling / Surat Siaran</a></li>
+                            </ul>
+        
+                            <h3 class="text-lg font-semibold text-blue-700 mb-4 flex items-center">
+                                <i data-lucide="book-open" class="h-5 w-5 mr-2"></i> Panduan & Hubungi
+                            </h3>
+                            <ul class="space-y-3">
+                                <li><a href="#" class="group flex items-center text-gray-600 hover:text-blue-600 hover:underline"><i data-lucide="book-open" class="w-4 h-4 mr-2 text-gray-500 group-hover:text-blue-600"></i> Panduan Pengguna</a></li>
+                                <li><a href="#" class="group flex items-center text-gray-600 hover:text-blue-600 hover:underline"><i data-lucide="phone" class="w-4 h-4 mr-2 text-gray-500 group-hover:text-blue-600"></i> Hubungi Kami</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Panel Lain-lain (Tersembunyi) -->
+                        <div id="tab-lain" class="tab-content hidden">
+                            <ul class="space-y-3">
+                                <li><a href="#" class="group flex items-center text-gray-600 hover:text-blue-600 hover:underline"><i data-lucide="user-check" class="w-4 h-4 mr-2 text-gray-500 group-hover:text-blue-600"></i> KPM EXPERT</a></li>
+                                <li><a href="#" class="group flex items-center text-gray-600 hover:text-blue-600 hover:underline"><i data-lucide="user-cog" class="w-4 h-4 mr-2 text-gray-500 group-hover:text-blue-600"></i> e-Profil</a></li>
+                                <li><a href="#" class="group flex items-center text-gray-600 hover:text-blue-600 hover:underline"><i data-lucide="users" class="w-4 h-4 mr-2 text-gray-500 group-hover:text-blue-600"></i> SGMy</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid Statistik Pengguna (Dialihkan ke bawah dan disusun semula) -->
+                <div class="space-y-6">
+                    <!-- Pengguna Aktif -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 flex items-center space-x-4">
+                        <!-- Ikon Bulat -->
+                        <div class="flex-shrink-0 bg-green-100 p-4 rounded-full">
+                            <i data-lucide="users" class="h-7 w-7 text-green-600"></i>
+                        </div>
+                        <!-- Teks dan Nombor -->
+                        <div class="flex-1">
+                            <span class="block text-sm font-medium text-gray-600">Pengguna Aktif</span>
+                            <span class="block text-2xl font-bold text-gray-900">862</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Pengguna Berdaftar -->
+                    <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 flex items-center space-x-4">
+                        <!-- Ikon Bulat -->
+                        <div class="flex-shrink-0 bg-blue-100 p-4 rounded-full">
+                            <i data-lucide="user-check" class="h-7 w-7 text-[#0033A0]"></i>
+                        </div>
+                        <!-- Teks dan Nombor -->
+                        <div class="flex-1">
+                            <span class="block text-sm font-medium text-gray-600">Pengguna Berdaftar</span>
+                            <span class="block text-2xl font-bold text-gray-900">1,245,678</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Notis Perhatian -->
+        <div class="max-w-6xl mx-auto mt-8 p-5 bg-blue-100 border-l-4 border-[#0033A0] text-blue-900 rounded-lg shadow-sm flex items-center">
+            <i data-lucide="alert-triangle" class="h-6 w-6 mr-3 text-[#0033A0] flex-shrink-0"></i>
+            <div>
+                <h4 class="font-bold">Perhatian SEMUA SULDP SEKOLAH DAN BUKAN SEKOLAH</h4>
+                <p class="mt-1 text-sm">PENGURUSAN STAF | <a href="https://eprofil.moe.gov.my" class="font-medium underline hover:text-[#0033A0]" target="_blank">https://eprofil.moe.gov.my</a></p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center mt-8 pb-4 text-gray-500 text-sm">
+            <p>© KEMENTERIAN PENDIDIKAN MALAYSIA. Hak Cipta Terpelihara.</p>
+        </footer>
+
+    </div>
+
+    <!-- Skrip untuk Logik Tab -->
+    <script>
+        const tabButtons = document.querySelectorAll('[data-tab-target]');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const target = document.querySelector(button.dataset.tabTarget);
+
+                // Sembunyikan semua kandungan tab
+                tabContents.forEach(content => {
+                    content.classList.add('hidden');
+                });
+                // Nyahaktifkan semua butang tab
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('text-[#0033A0]', 'border-[#0033A0]');
+                    btn.classList.add('text-gray-500', 'hover:text-[#0033A0]', 'hover:border-gray-300', 'border-transparent');
+                });
+
+                // Aktifkan butang yang diklik dan kandungannya
+                target.classList.remove('hidden');
+                button.classList.add('text-[#0033A0]', 'border-[#0033A0]');
+                button.classList.remove('text-gray-500', 'hover:text-[#0033A0]', 'hover:border-gray-300', 'border-transparent');
+            });
+        });
+    </script>
+    
+    <!-- Skrip untuk mengaktifkan ikon Lucide -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
+
+
+
+
+
